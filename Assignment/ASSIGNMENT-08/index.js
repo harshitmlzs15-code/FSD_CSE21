@@ -1,4 +1,4 @@
-const { runLab } = require('./database')
+const { runLab } = require('../lib/database')
 
 async function practice(db) {
   const students = db.collection('students')

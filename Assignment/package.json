@@ -1,0 +1,17 @@
+{
+  "name": "fsd-cse21-labs",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node ASSIGNMENT-09"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "graphql": "^16.11.0",
+    "graphql-http": "^1.22.4",
+    "mongodb": "^6.17.0"
+  }
+}

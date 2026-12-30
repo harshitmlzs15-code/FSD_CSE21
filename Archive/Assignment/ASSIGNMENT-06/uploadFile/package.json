@@ -1,0 +1,7 @@
+{
+  "name": "local-upload-lab",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.1.0", "multer": "^2.1.1" }
+}

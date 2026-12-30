@@ -1,4 +1,4 @@
-const { runLab } = require('./database')
+const { runLab } = require('../lib/database')
 
 async function setup(db) {
   const exists = await db.listCollections({ name: 'students' }).hasNext()

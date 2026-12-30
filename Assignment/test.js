@@ -3,9 +3,6 @@ const assert = require('node:assert/strict')
 const http = require('node:http')
 const { once } = require('node:events')
 const { execFileSync } = require('node:child_process')
-const fs = require('node:fs/promises')
-const os = require('node:os')
-const path = require('node:path')
 const { MongoClient, ObjectId } = require('mongodb')
 
 async function serve(t, app) {
@@ -20,18 +17,20 @@ function json(method, data) {
 }
 
 test('01 click fires before next tick', () => {
-  const log = execFileSync(process.execPath, ['01-events.js']).toString()
-  assert.match(log, /Start\nRegistered: Harshit\nEnd\nNext tick/)
+  const log = execFileSync(process.execPath, ['ASSIGNMENT-01']).toString()
+  assert.match(log, /Timer/)
+  assert.match(log, /Immediate/)
+  assert.match(log, /Start\nWelcome, Harshit\nGoodbye, Harshit\nEnd\nNext tick/)
 })
 
 test('02 notes are updated and removed', () => {
-  const log = execFileSync(process.execPath, ['02-files.js']).toString()
+  const log = execFileSync(process.execPath, ['ASSIGNMENT-02']).toString()
   assert.match(log, /Topic: File CRUD/)
   assert.match(log, /Remaining files: \[\]/)
 })
 
 test('03 HTTP body, header and errors', async t => {
-  const url = await serve(t, require('./03-http'))
+  const url = await serve(t, require('./ASSIGNMENT-03'))
   const response = await fetch(url)
   assert.match(response.headers.get('content-type'), /text\/plain/)
   assert.equal(await response.text(), 'Hello World')
@@ -40,7 +39,7 @@ test('03 HTTP body, header and errors', async t => {
 })
 
 test('04 GraphQL selects records and rejects unknown fields', async t => {
-  const url = await serve(t, require('./04-graphql')) + '/graphql'
+  const url = await serve(t, require('./ASSIGNMENT-04')) + '/graphql'
   const query = '{ hello students { name } getStudent(id: 2) { name } }'
   const result = await (await fetch(url, json('POST', { query }))).json()
   assert.equal(result.data.students.length, 3)
@@ -50,7 +49,7 @@ test('04 GraphQL selects records and rejects unknown fields', async t => {
 })
 
 test('05 book CRUD and validation', async t => {
-  const url = await serve(t, require('./05-books')) + '/books'
+  const url = await serve(t, require('./ASSIGNMENT-05')) + '/books'
   assert.equal((await fetch(url, json('POST', { title: ' ' }))).status, 400)
   const created = await fetch(url, json('POST', { title: 'JS' }))
   assert.equal(created.status, 201)
@@ -62,29 +61,12 @@ test('05 book CRUD and validation', async t => {
 })
 
 test('06 all three HTML pages load', async t => {
-  const url = await serve(t, require('./06-pages'))
+  const url = await serve(t, require('./ASSIGNMENT-06'))
   for (const page of ['Home', 'About', 'Contact']) {
     const route = page === 'Home' ? '/' : '/' + page.toLowerCase()
     assert.ok((await (await fetch(url + route)).text()).includes('<h1>' + page + '</h1>'))
   }
   assert.equal((await fetch(url + '/database.js')).status, 404)
-})
-
-test('06 upload requires login and saves exactly one file', async t => {
-  const folder = await fs.mkdtemp(path.join(os.tmpdir(), 'fsd-upload-'))
-  t.after(() => fs.rm(folder, { recursive: true, force: true }))
-  const password = new ObjectId().toString()
-  const url = await serve(t, require('./06-upload')(password, folder)) + '/upload'
-  const headers = { Authorization: 'Basic ' + Buffer.from('student:' + password).toString('base64') }
-  const body = new FormData()
-  body.append('document', new Blob(['CSE 21']), 'notes.txt')
-  assert.equal((await fetch(url, { method: 'POST', body })).status, 401)
-  assert.equal((await fetch(url, { method: 'POST', headers, body })).status, 403)
-  headers['X-Lab-Upload'] = '1'
-  assert.equal((await fetch(url, { method: 'POST', headers, body })).status, 201)
-  const files = await fs.readdir(folder)
-  assert.equal(files.length, 1)
-  assert.equal(await fs.readFile(path.join(folder, files[0]), 'utf8'), 'CSE 21')
 })
 
 test('07–09 database setup, repeatable samples and student CRUD',
@@ -95,11 +77,11 @@ test('07–09 database setup, repeatable samples and student CRUD',
     t.after(async () => {
       try { await db.dropDatabase() } finally { await client.close() }
     })
-    await require('./07-setup')(db)
-    await require('./08-crud')(db)
-    await require('./08-crud')(db)
+    await require('./ASSIGNMENT-07')(db)
+    await require('./ASSIGNMENT-08')(db)
+    await require('./ASSIGNMENT-08')(db)
     const students = db.collection('students')
-    const url = await serve(t, require('./09-students')(students)) + '/students'
+    const url = await serve(t, require('./ASSIGNMENT-09/app')(students)) + '/students'
     assert.equal((await (await fetch(url)).json()).length, 4)
     assert.equal((await students.findOne({ rollno: 301 })).age, 21)
     assert.equal((await fetch(url + '/invalid')).status, 400)

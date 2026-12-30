@@ -1,72 +1,22 @@
-# Backend Development – CSE 21
+# FSD Workshop I · CSE 21
 
-A collection of backend development assignments, classroom practice, and small projects completed as part of the CSE 21 coursework.
+Harshit Yadav · ABES Engineering College · 25VA351
 
-## Repository Overview
+[Assignments 01–10](Assignment/README.md) cover Node events, file operations, HTTP, GraphQL, Express and MongoDB. Each numbered folder corresponds to one core syllabus experiment.
 
-This repository is organized into two main sections:
+- [Assignment](Assignment/) contains the current submissions, shared dependencies and tests.
+- [CLASS WORK](CLASS%20WORK/) contains the original classroom exercises.
+- [Archive/Assignment](Archive/Assignment/) preserves the previous submissions and extra projects, including the [local file upload exercise](Archive/Assignment/ASSIGNMENT-06/uploadFile/).
 
-- **ASSIGNMENTS/** – Assignment submissions, practical experiments, and project work.
-- **CLASS WORK/** – Topic-wise code and practice completed during classroom sessions.
+## Quick start
 
-## Topics Covered
+Use Node.js 20 or later. From the repository root run
 
-- Node.js fundamentals
-- File System (`fs`) module
-- Event module
-- HTTP module and routing
-- REST APIs
-- Express.js and HTML pages
-- Express with React
-- Product REST API practice
-- MongoDB CRUD operations
-- Request handling
+```sh
+cd Assignment
+npm ci
+node ASSIGNMENT-01
+npm test
+```
 
-## Technologies Used
-
-- JavaScript
-- Node.js
-- Express.js
-- React
-- MongoDB
-- HTML & CSS
-- Git & GitHub
-
-## Repository Structure
-
-\`\`\`text
-Backend_cse_21/
-├── ASSIGNMENTS/
-│   ├── Assessment & assignment work
-│   ├── MongoDB experiments
-│   ├── REST API projects
-│   └── Portfolio project
-├── CLASS WORK/
-│   ├── Node.js practice
-│   ├── Express practice
-│   ├── HTTP & REST API exercises
-│   └── Other classroom programs
-├── package.json
-└── .gitignore
-\`\`\`
-
-## How to Run
-
-1. Open the required project folder.
-2. Install dependencies if a `package.json` is present:
-
-   \`\`\`bash
-   npm install
-   \`\`\`
-
-3. Run the project using the command specified in its package configuration or instructions.
-
-Some programs can be executed directly using Node.js without additional dependencies.
-
-## Purpose
-
-This repository serves as a coursework archive and a record of backend development practice through hands-on examples, assignments, and small applications.
-
----
-
-*CSE 21 · Backend Development Coursework*
+For the MongoDB exercises start a local practice server on port 27017. Follow the [student API guide](Assignment/ASSIGNMENT-10/README.md) to create the collection and test all four operations.
