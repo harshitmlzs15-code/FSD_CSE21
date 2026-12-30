@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit a file · CSE 21</title>
+  <style>
+    body { max-width: 32rem; margin: 12vh auto; padding: 1rem; background: #f2f5ef; color: #17372d; font: 1rem/1.6 system-ui }
+    input, button { display: block; margin: 1rem 0; max-width: 100%; font: inherit }
+    button { background: #17372d; color: white; padding: .6rem 1.4rem; border: 0; border-radius: .4rem }
+    output { overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <h1>Submit a file</h1>
+  <form>
+    <label>One file, up to 5 MiB <input type="file" name="document" required></label>
+    <button>Upload</button>
+    <output aria-live="polite"></output>
+  </form>
+  <script>
+    const form = document.querySelector('form')
+    const message = document.querySelector('output')
+    const button = document.querySelector('button')
+    form.onsubmit = async function (event) {
+      event.preventDefault()
+      button.disabled = true
+      message.textContent = 'Uploading…'
+      try {
+        const response = await fetch('/upload', {
+          method: 'POST', headers: { 'X-Lab-Upload': '1' }, body: new FormData(form)
+        })
+        message.textContent = await response.text()
+        if (response.ok) form.reset()
+      } catch {
+        message.textContent = 'Check the connection and retry.'
+      } finally {
+        button.disabled = false
+      }
+    }
+  </script>
+</body>
+</html>

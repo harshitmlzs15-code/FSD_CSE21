@@ -1,0 +1,4 @@
+body { max-width: 40rem; margin: 12vh auto; padding: 1rem; font: 1.15rem/1.6 system-ui; background: #f2f5ef; color: #17372d }
+nav { display: flex; gap: 1.3rem; border-bottom: 1px solid #94ae9f; padding-bottom: 1rem }
+a { color: #11644b }
+h1 { font: 3rem Georgia, serif; margin-bottom: .5rem }

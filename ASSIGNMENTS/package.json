@@ -1,0 +1,17 @@
+{
+  "name": "fsd-cse21-labs",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test lab.test.js",
+    "start": "node 09-students.js",
+    "upload": "node 06-upload.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "graphql": "^16.11.0",
+    "graphql-http": "^1.22.4",
+    "mongodb": "^6.17.0",
+    "multer": "^2.1.1"
+  }
+}
